@@ -5,296 +5,253 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dhruv — Paid Media Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#FBF8F3;
-    --card:#FFFFFF;
-    --ink:#3E3A33;
-    --ink-dim:#8C8779;
-    --line:#EAE4D8;
-    --sage:#8FAE8B;
-    --sage-bg:#EAF1E7;
-    --sage-line:#C9DCC5;
-    --peach:#E2A25E;
-    --peach-bg:#FBEFE0;
-    --peach-line:#F0D2AA;
-    --sky:#8FB2C9;
-    --sky-bg:#E9F1F5;
+    --bg:#FAF5EE;
+    --paper:#FFFFFF;
+    --ink:#2E2A25;
+    --ink-dim:#948777;
+    --line:#E9DECB;
+    --sage:#7FA88A; --sage-soft:#E7F0E8; --sage-deep:#5C8268;
+    --apricot:#DE9E5E; --apricot-soft:#FAEBD9;
+    --rose:#D4909A;
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{ scroll-behavior:smooth; }
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:'Inter', sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-    font-size:16px;
-  }
-  .wrap{ max-width:900px; margin:0 auto; padding:0 20px; }
-  @media(max-width:640px){ .wrap{ padding:0 18px; } body{ font-size:15px; } }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;}
+  em{ font-style:italic; font-family:'Fraunces',serif; color:var(--sage-deep); }
 
-  .ticker{
-    background:var(--sage-bg); border-bottom:1px solid var(--sage-line);
-    padding:11px 0; overflow-x:auto; white-space:nowrap;
-    font-size:12px; letter-spacing:0.04em; color:var(--ink-dim);
-    -webkit-overflow-scrolling:touch;
-  }
-  .ticker::-webkit-scrollbar{ display:none; }
-  .ticker-inner{ padding:0 20px; }
-  .ticker span{ margin-right:32px; font-weight:500; }
-  .ticker span b{ color:var(--sage); }
+  /* ---------- HERO ---------- */
+  header.hero{ padding:80px 0 24px; }
 
-  header.hero{ padding:64px 0 44px; border-bottom:1px solid var(--line); }
-  @media(max-width:640px){ header.hero{ padding:44px 0 32px; } }
-  .eyebrow{
-    font-family:'Inter', sans-serif; font-size:12.5px; font-weight:600;
-    letter-spacing:0.1em; text-transform:uppercase; color:var(--sage); margin-bottom:18px;
-  }
-  h1{
-    font-family:'Fraunces', serif; font-weight:600;
-    font-size:clamp(42px,11vw,72px); line-height:1; letter-spacing:-0.02em; margin-bottom:18px;
-    color:var(--ink);
-  }
-  .lede{ font-size:17px; color:var(--ink-dim); max-width:560px; margin-bottom:12px; }
-  .status{ font-size:14.5px; color:var(--ink-dim); max-width:600px; margin-bottom:26px; }
-  .status b{ color:var(--ink); font-weight:600; }
-  .links{ display:flex; gap:16px; flex-wrap:wrap; font-size:13.5px; }
-  .links a{
-    color:var(--ink); text-decoration:none; background:var(--card);
-    border:1px solid var(--line); padding:9px 14px; border-radius:20px;
-    transition:border-color .15s, background .15s;
-  }
-  .links a:hover{ border-color:var(--sage); background:var(--sage-bg); }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--sage-deep); background:var(--sage-soft); padding:6px 12px; border-radius:20px; margin-bottom:24px; }
+  h1.name{ font-family:'Fraunces',serif; font-weight:700; font-size:clamp(50px,10vw,86px); line-height:0.94; letter-spacing:-0.03em; margin-bottom:18px; }
+  .hero-lede{ font-size:18px; color:var(--ink-dim); max-width:540px; margin-bottom:12px; }
+  .hero-lede em{ font-size:inherit; }
+  .hero-status{ font-size:14.5px; color:var(--ink-dim); max-width:560px; margin-bottom:28px; }
+  .hero-status strong{ color:var(--ink); font-weight:600; }
+  .hero-links{ display:flex; gap:10px; flex-wrap:wrap; }
+  .hero-links a{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; text-decoration:none; padding:9px 14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); transition:border-color .15s; }
+  .hero-links a:hover{ border-color:var(--sage); }
 
-  .section-num{ font-size:12px; font-weight:600; letter-spacing:0.1em; color:var(--ink-dim); margin-bottom:6px; }
-  .section-title{
-    font-family:'Fraunces', serif; font-weight:600; font-size:24px; margin-bottom:30px; color:var(--ink);
-  }
+  /* ---------- SECTION HEADERS ---------- */
+  section{ padding:56px 0; }
+  .section-eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--sage-deep); margin-bottom:10px; }
+  .section-heading{ font-family:'Fraunces',serif; font-weight:600; font-size:30px; margin-bottom:8px; letter-spacing:-0.01em; }
+  .section-sub{ font-size:14.5px; color:var(--ink-dim); margin-bottom:38px; max-width:520px; }
 
-  section.numbers{ padding:48px 0; border-bottom:1px solid var(--line); }
-  .num-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  @media(max-width:640px){ .num-grid{ grid-template-columns:repeat(2,1fr); gap:12px; } }
-  .num-card{
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    padding:18px 16px;
+  /* ---------- RECEIPT STACK ---------- */
+  .stack{ display:flex; flex-direction:column; gap:24px; }
+  .receipt{
+    background:var(--paper); border:1px solid var(--line); border-radius:12px;
+    position:relative; overflow:hidden;
+    box-shadow:0 2px 10px -4px rgba(46,42,37,0.08);
+    transition:box-shadow .2s ease, transform .2s ease;
   }
-  .num-card .num{
-    font-family:'Fraunces', serif; font-weight:600; font-size:28px; display:block; color:var(--ink);
-  }
-  .num-card .label{ font-size:12.5px; color:var(--ink-dim); margin-top:4px; line-height:1.35; }
-  .num-card.pending{ background:var(--peach-bg); border-color:var(--peach-line); }
-  .num-card.pending .num{ color:#B87B32; }
+  .receipt::before{ content:""; position:absolute; top:0; left:0; right:0; height:4px; background:var(--sage); }
+  .receipt.pending::before{ background:var(--apricot); }
+  .receipt:hover{ transform:translateY(-2px); box-shadow:0 8px 20px -6px rgba(46,42,37,0.14); }
 
-  section.cases{ padding:56px 0; }
-  .case{
-    background:var(--card); border:1px solid var(--line); border-radius:18px;
-    padding:26px 24px; margin-bottom:20px;
-  }
-  @media(max-width:640px){ .case{ padding:20px 18px; border-radius:14px; } }
-  .case-meta{ font-size:12px; color:var(--ink-dim); letter-spacing:0.03em; margin-bottom:8px; font-weight:500; }
-  .case-title{ font-family:'Fraunces', serif; font-weight:600; font-size:20px; margin-bottom:3px; color:var(--ink); }
-  .case-sub{ font-size:13.5px; color:var(--ink-dim); margin-bottom:16px; }
-  .case ul{ list-style:none; margin-bottom:18px; }
-  .case li{ position:relative; padding-left:16px; margin-bottom:8px; font-size:14.5px; }
-  .case li::before{ content:"•"; position:absolute; left:0; color:var(--sage); font-weight:700; }
+  .receipt-head{ padding:24px 26px 14px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; }
+  .receipt-period{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-dim); margin-bottom:6px; }
+  .receipt-title{ font-family:'Fraunces',serif; font-weight:600; font-size:20px; margin-bottom:2px; }
+  .receipt-org{ font-size:13px; color:var(--ink-dim); }
+  .stamp{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.05em; text-transform:uppercase; padding:5px 11px; border-radius:20px; white-space:nowrap; }
+  .stamp.verified{ color:var(--sage-deep); background:var(--sage-soft); }
+  .stamp.pending{ color:var(--apricot); background:var(--apricot-soft); }
 
-  .bar-block{ margin-bottom:14px; }
-  .bar-label{ display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-dim); margin-bottom:6px; }
-  .bar-track{ height:9px; background:var(--sage-bg); border-radius:5px; overflow:hidden; }
-  .bar-fill{ height:100%; background:var(--sage); border-radius:5px; }
+  .receipt-body{ padding:16px 26px 4px; }
+  .line-item{ display:flex; justify-content:space-between; gap:16px; padding:8px 0; font-size:13.5px; border-bottom:1px dotted var(--line); }
+  .line-item:last-child{ border-bottom:none; }
+  .line-item .desc{ color:var(--ink); }
+  .line-item .amt{ font-family:'IBM Plex Mono',monospace; color:var(--ink-dim); white-space:nowrap; font-size:12.5px; }
 
-  .stat-row{ display:flex; gap:22px; flex-wrap:wrap; margin-top:14px; }
-  .mini .num{ font-family:'Fraunces', serif; font-size:19px; font-weight:600; color:var(--ink); }
-  .mini .label{ font-size:11.5px; color:var(--ink-dim); }
+  .receipt-total{ display:flex; justify-content:space-between; align-items:center; padding:15px 26px; background:var(--sage-soft); border-top:1px dashed var(--line); }
+  .receipt-total.pending-total{ background:var(--apricot-soft); }
+  .receipt-total .tl{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-dim); }
+  .receipt-total .tv{ font-family:'Fraunces',serif; font-weight:700; font-size:21px; color:var(--sage-deep); }
+  .receipt-total.pending-total .tv{ color:var(--apricot); font-size:14.5px; font-family:'IBM Plex Mono',monospace; font-weight:500; }
 
-  .pending-note{
-    margin-top:14px; padding:12px 14px; background:var(--peach-bg);
-    border:1px solid var(--peach-line); border-radius:10px;
-    font-size:13px; color:#8A5A24;
-  }
-  .tag-inprogress{
-    display:inline-block; font-size:11px; font-weight:600; letter-spacing:0.04em;
-    background:var(--peach-bg); color:#B87B32; border:1px solid var(--peach-line);
-    padding:3px 9px; border-radius:12px; margin-left:6px; vertical-align:middle;
-  }
+  .receipt-note{ margin:0 26px 18px; padding:10px 13px; background:var(--apricot-soft); border-left:3px solid var(--apricot); font-size:12px; color:#7A5424; border-radius:0 6px 6px 0; }
 
-  section.toolkit, section.certs{ padding:48px 0; border-top:1px solid var(--line); }
-  .chips{ display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
-  .chip{
-    font-size:12.5px; padding:7px 13px; background:var(--sky-bg); border:1px solid #D3E1E9;
-    border-radius:16px; color:#5B7A8C; font-weight:500;
-  }
+  .brand-highlight{ margin:4px 26px 18px; padding:14px 16px; background:var(--sage-soft); border-radius:10px; border:1px solid var(--sage); }
+  .brand-highlight-label{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--sage-deep); margin-bottom:10px; }
+  .brand-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .brand-chip{ font-family:'Inter',sans-serif; font-weight:600; font-size:12.5px; padding:6px 12px; background:var(--paper); border:1px solid var(--sage); border-radius:6px; color:var(--sage-deep); }
 
-  .cert-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px 24px; margin-top:18px; }
+  /* ---------- CHIPS ---------- */
+  .chips{ display:flex; flex-wrap:wrap; gap:9px; }
+  .chip{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; padding:8px 14px; background:var(--paper); border:1px solid var(--line); border-radius:20px; color:var(--ink-dim); }
+
+  /* ---------- CERTS ---------- */
+  .cert-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
   @media(max-width:640px){ .cert-grid{ grid-template-columns:1fr; } }
-  .cert{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:13px 15px; }
-  .cert-name{ font-size:14px; font-weight:500; color:var(--ink); }
-  .cert-issuer{ font-size:12px; color:var(--ink-dim); margin-top:2px; }
+  .cert{ background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .cert.latest{ border-color:var(--sage); background:var(--sage-soft); }
+  .cert-name{ font-size:14px; font-weight:500; margin-bottom:2px; }
+  .cert-issuer{ font-size:12px; color:var(--ink-dim); }
+  .cert-badge{ display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.05em; text-transform:uppercase; color:var(--sage-deep); margin-bottom:4px; }
 
-  footer{ padding:56px 0 50px; border-top:1px solid var(--line); }
-  footer p{ color:var(--ink-dim); font-size:14.5px; max-width:480px; margin:12px 0 24px; }
-  .footer-links{ display:flex; gap:14px; flex-wrap:wrap; }
-  .btn{
-    font-size:13.5px; font-weight:600; padding:12px 20px; background:var(--sage);
-    color:#fff; text-decoration:none; border-radius:22px;
+  /* ---------- FOOTER ---------- */
+  footer{ padding:56px 0 64px; }
+  footer p{ color:var(--ink-dim); font-size:14px; max-width:440px; margin-bottom:22px; }
+  .footer-links{ display:flex; gap:12px; flex-wrap:wrap; }
+  .btn{ font-family:'IBM Plex Mono',monospace; font-size:13px; padding:12px 20px; border-radius:8px; text-decoration:none; }
+  .btn.primary{ background:var(--sage-deep); color:#fff; }
+  .btn.secondary{ background:var(--paper); border:1px solid var(--line); color:var(--ink); }
+  .footer-bottom{ margin-top:44px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-dim); letter-spacing:0.05em; text-transform:uppercase; }
+
+  @media(max-width:600px){
+    .wrap{ padding:0 18px; }
+    header.hero{ padding:52px 0 16px; }
+    .section-heading{ font-size:23px; }
+    .receipt-head,.receipt-body{ padding-left:18px; padding-right:18px; }
+    .receipt-total,.receipt-note{ padding-left:18px; padding-right:18px; margin-left:0; margin-right:0; }
+    .brand-highlight{ margin-left:18px; margin-right:18px; }
+    .footer-links{ flex-direction:column; }
   }
-  .btn.outline{ background:var(--card); color:var(--sage); border:1.5px solid var(--sage); }
-  .foot-bottom{ margin-top:40px; font-size:11px; color:var(--ink-dim); letter-spacing:0.08em; text-transform:uppercase; }
 </style>
 </head>
 <body>
 
-<div class="ticker">
-  <div class="ticker-inner">
-    <span><b>₹1.6Cr+</b> monthly budget assigned · Jaquar + Canon</span>
-    <span><b>150+</b> dealer locations</span>
-    <span><b>CPL ₹420</b> · 35% below benchmark</span>
-    <span><b>CPI ₹4.5</b> · 55% below category avg</span>
-    <span><b>Webinar reach</b> 200 → 4,500</span>
-    <span><b>12,000+</b> registrations · ₹38 CPR</span>
-  </div>
-</div>
-
 <div class="wrap">
   <header class="hero">
     <div class="eyebrow">Paid Media — Google Ads &amp; Meta Ads</div>
-    <h1>Dhruv</h1>
-    <p class="lede">I turn ad budgets into ROAS, not just reports. 3+ years across content, social, and paid media — targeting, creative testing, bid strategy, funnels.</p>
-    <p class="status">Currently at <b>Crescent Group of Companies</b>, recently onboarded to manage paid media for Jaquar and Canon (₹1.6Cr+ combined monthly budget across 150+ dealer locations). Open to freelance paid media projects and full-time performance roles.</p>
-    <div class="links">
+    <h1 class="name">Dhruv</h1>
+    <p class="hero-lede">I turn ad budgets into <em>results</em>, not just reports — 3+ years across content, social, and paid media.</p>
+    <p class="hero-status">Recently onboarded at <strong>Crescent Group of Companies</strong> to manage paid media for Jaquar and Canon (₹1.6Cr+ combined monthly budget). Open to freelance projects and full-time roles.</p>
+    <div class="hero-links">
       <a href="mailto:dhruvvv312@gmail.com">✉ dhruvvv312@gmail.com</a>
       <a href="tel:+917503261855">☎ +91 75032 61855</a>
       <a href="https://linkedin.com/in/dhruv312">↗ LinkedIn</a>
     </div>
   </header>
 
-  <section class="numbers">
-    <div class="section-num">/ 01</div>
-    <div class="section-title">The numbers</div>
-    <div class="num-grid">
-      <div class="num-card pending"><span class="num">₹1.6Cr+</span><span class="label">Monthly budget assigned · Jaquar + Canon (in progress)</span></div>
-      <div class="num-card pending"><span class="num">150+</span><span class="label">Dealer locations, Jaquar GBP + Meta (in progress)</span></div>
-      <div class="num-card"><span class="num">55%</span><span class="label">CPI below category avg, DashLoc</span></div>
-      <div class="num-card"><span class="num">−38%</span><span class="label">CPA reduction, DashLoc</span></div>
-      <div class="num-card"><span class="num">2,150%</span><span class="label">Webinar audience growth, Aimerz.ai</span></div>
-      <div class="num-card"><span class="num">12K+</span><span class="label">Registrations, influencer program, Aimerz.ai</span></div>
-    </div>
-  </section>
+  <section class="timeline">
+    <div class="section-eyebrow">Experience</div>
+    <h2 class="section-heading">Campaign receipts</h2>
+    <p class="section-sub">Each role, itemised like a spend report. Verified totals are from campaigns I ran and measured myself — ongoing ones say so plainly.</p>
 
-  <section class="cases">
-    <div class="section-num">/ 02</div>
-    <div class="section-title">Campaign case studies</div>
+    <div class="stack">
+      <div class="receipt pending">
+        
+        <div class="receipt-head">
+          <div class="receipt-period">May 2026 — Present · Gurugram</div>
+          <div class="receipt-title">Senior Executive – Media</div>
+          <div class="receipt-org">Crescent Group of Companies</div>
+          <span class="stamp pending">◐ ongoing</span>
+        </div>
+        <div class="receipt-body">
+          <div class="line-item"><span class="desc">Jaquar — GBP + Meta awareness, 150+ dealer locations</span><span class="amt">₹1Cr/mo</span></div>
+          <div class="line-item"><span class="desc">Canon — lead generation, Google &amp; Meta</span><span class="amt">₹60L/mo</span></div>
+          <div class="line-item"><span class="desc">Creative &amp; budget pacing across both brands</span><span class="amt">ongoing</span></div>
+        </div>
+        <div class="receipt-total pending-total"><span class="tl">Result</span><span class="tv">Ongoing — numbers to follow</span></div>
+      </div>
 
-    <div class="case">
-      <div class="case-meta">01 · MAY 2026 – PRESENT · BENGALURU</div>
-      <div class="case-title">Senior Executive – Media <span class="tag-inprogress">IN PROGRESS</span></div>
-      <div class="case-sub">Crescent Group of Companies · Multi-brand paid media, recently onboarded</div>
-      <ul>
-        <li>Recently onboarded to manage Jaquar's Google Business Profile + Meta awareness campaigns across 150+ dealer locations nationally, ₹1Cr monthly budget.</li>
-        <li>Recently onboarded to manage Canon's lead generation campaigns on Google &amp; Meta, ₹60L monthly budget.</li>
-        <li>Coordinating creative and budget pacing setup across both national brands.</li>
-      </ul>
-      <div class="stat-row">
-        <div class="mini"><div class="num">₹1Cr</div><div class="label">Jaquar — assigned</div></div>
-        <div class="mini"><div class="num">₹60L</div><div class="label">Canon — assigned</div></div>
-        <div class="mini"><div class="num">150+</div><div class="label">Dealers</div></div>
+      <div class="receipt">
+        
+        <div class="receipt-head">
+          <div class="receipt-period">Sep 2025 — Apr 2026 · Bengaluru</div>
+          <div class="receipt-title">Performance Marketing Lead</div>
+          <div class="receipt-org">DashLoc — sole performance marketer, ₹20L+ monthly spend</div>
+          <span class="stamp verified">✓ verified</span>
+        </div>
+        <div class="receipt-body">
+          <div class="line-item"><span class="desc">CPI held below category average</span><span class="amt">−55%</span></div>
+          <div class="line-item"><span class="desc">CPA reduced over 6 months, creative + LP tests</span><span class="amt">−38%</span></div>
+          <div class="line-item"><span class="desc">Nurture flows lifting lead-to-conversion</span><span class="amt">+22%</span></div>
+          <div class="line-item"><span class="desc">AI-driven daily reporting, turnaround cut</span><span class="amt">−40%</span></div>
+        </div>
+        <div class="receipt-total"><span class="tl">Result</span><span class="tv">4.2× ROAS</span></div>
       </div>
-      <div class="pending-note">This is scope, not results yet. Real performance numbers will be added once campaigns have run long enough to measure.</div>
-    </div>
 
-    <div class="case">
-      <div class="case-meta">02 · SEP 2025 – APR 2026 · BENGALURU</div>
-      <div class="case-title">Performance Marketing (Solo)</div>
-      <div class="case-sub">DashLoc · Sole paid media executor, app install + lead gen</div>
-      <ul>
-        <li>Directly planned and ran app install and lead generation campaigns as sole paid media owner.</li>
-        <li>Held CPI 55% below category average through granular audience and bid work.</li>
-        <li>Cut CPA 38% over the campaign period with structured creative + landing page A/B tests.</li>
-        <li>Built WhatsApp/email nurture flows, lifting lead-to-conversion by 22%.</li>
-        <li>Used AI tooling for daily reporting, cutting turnaround time by 40%.</li>
-      </ul>
-      <div class="bar-block">
-        <div class="bar-label"><span>Cost per lead — achieved vs. benchmark</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+      <div class="receipt">
+        
+        <div class="receipt-head">
+          <div class="receipt-period">Mar 2024 — Apr 2025 · Bengaluru</div>
+          <div class="receipt-title">Associate Digital Marketing</div>
+          <div class="receipt-org">Aimerz.ai — influencer partnerships + campaign support</div>
+          <span class="stamp verified">✓ verified</span>
+        </div>
+        <div class="receipt-body">
+          <div class="line-item"><span class="desc">Webinar audience scaled 200 → 4,500</span><span class="amt">+2,150%</span></div>
+          <div class="line-item"><span class="desc">18 influencer partnerships, registrations</span><span class="amt">12,000+ @ ₹38</span></div>
+          <div class="line-item"><span class="desc">Supported Meta retargeting alongside paid lead</span><span class="amt">3.6× ROAS</span></div>
+          <div class="line-item"><span class="desc">Traffic &amp; engagement via SEO/content</span><span class="amt">+50% / 3×</span></div>
+        </div>
+        <div class="receipt-total"><span class="tl">Result</span><span class="tv">12K+ leads</span></div>
       </div>
-      <div class="stat-row">
-        <div class="mini"><div class="num">₹420</div><div class="label">Achieved CPL</div></div>
-        <div class="mini"><div class="num">₹650</div><div class="label">Benchmark CPL</div></div>
-        <div class="mini"><div class="num">₹4.5</div><div class="label">CPI achieved</div></div>
-        <div class="mini"><div class="num">−38%</div><div class="label">CPA, 6mo</div></div>
-      </div>
-    </div>
 
-    <div class="case">
-      <div class="case-meta">03 · MAR 2024 – APR 2025 · BENGALURU</div>
-      <div class="case-title">Associate Digital Marketing</div>
-      <div class="case-sub">Aimerz.ai · Influencer-led webinar growth (owned) + Meta campaign support</div>
-      <ul>
-        <li>Directly planned and executed 18 micro-influencer partnerships, scaling webinar audience from 200 to 4,500 attendees (2,150% growth).</li>
-        <li>Generated 12,000+ registrations at ₹38 cost per registration through the influencer program.</li>
-        <li>Supported Meta retargeting campaign strategy for webinar drop-offs, working closely with the paid media lead.</li>
-        <li>Grew site traffic 30%+ and engagement through SEO + content strategy.</li>
-        <li>Won Star Performer Award (Q3) for campaign engagement.</li>
-      </ul>
-      <div class="bar-block">
-        <div class="bar-label"><span>Webinar audience — before vs. after</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:95%"></div></div>
+      <div class="receipt">
+        
+        <div class="receipt-head">
+          <div class="receipt-period">May 2025 — Aug 2025 · Bengaluru</div>
+          <div class="receipt-title">Brand Marketing Associate</div>
+          <div class="receipt-org">DashLoc — hyperlocal marketing, 15+ brands</div>
+          <span class="stamp verified">✓ verified</span>
+        </div>
+        <div class="receipt-body">
+          <div class="line-item"><span class="desc">Hyperlocal marketing coordination across brands</span><span class="amt">15+</span></div>
+          <div class="line-item"><span class="desc">Local search discoverability, GBP + local SEO</span><span class="amt">+45%</span></div>
+        </div>
+        <div class="brand-highlight">
+          <div class="brand-highlight-label">Key accounts</div>
+          <div class="brand-chips">
+            <span class="brand-chip">Jawa Motorcycles</span>
+            <span class="brand-chip">Swaraj Tractors</span>
+            <span class="brand-chip">Ampere</span>
+            <span class="brand-chip">BGauss</span>
+            <span class="brand-chip">IDFC Bank</span>
+            <span class="brand-chip">Jaquar</span>
+            <span class="brand-chip">Somany Ceramics</span>
+            <span class="brand-chip">Montra Electric</span>
+          </div>
+        </div>
+        <div class="receipt-total"><span class="tl">Result</span><span class="tv">+45% visibility</span></div>
       </div>
-      <div class="stat-row">
-        <div class="mini"><div class="num">200</div><div class="label">Before</div></div>
-        <div class="mini"><div class="num">4,500</div><div class="label">After</div></div>
-        <div class="mini"><div class="num">₹38</div><div class="label">Cost/reg</div></div>
-      </div>
-    </div>
 
-    <div class="case">
-      <div class="case-meta">04 · MAY 2025 – AUG 2025 · BENGALURU</div>
-      <div class="case-title">Brand Marketing Associate</div>
-      <div class="case-sub">DashLoc · Paid + organic hyperlocal marketing, 15+ brands</div>
-      <ul>
-        <li>Managed hyperlocal marketing coordination and monthly reporting across 15+ brands.</li>
-        <li>Contributed to local search discoverability gains (45%) via GBP optimisation + local SEO.</li>
-      </ul>
-      <div class="stat-row">
-        <div class="mini"><div class="num">15+</div><div class="label">Brands</div></div>
-        <div class="mini"><div class="num">+45%</div><div class="label">Discoverability</div></div>
-      </div>
-    </div>
-
-    <div class="case">
-      <div class="case-meta">05 · APR 2023 – MAR 2024 · REMOTE</div>
-      <div class="case-title">Content Marketing Executive</div>
-      <div class="case-sub">Snouters · SEO-led organic growth</div>
-      <ul>
-        <li>Grew organic traffic 30%+ in 6 months via SEO content strategy.</li>
-        <li>Improved content engagement 20% through data-backed distribution.</li>
-      </ul>
-      <div class="stat-row">
-        <div class="mini"><div class="num">+30%</div><div class="label">Traffic</div></div>
-        <div class="mini"><div class="num">+20%</div><div class="label">Engagement</div></div>
+      <div class="receipt">
+        
+        <div class="receipt-head">
+          <div class="receipt-period">Apr 2023 — Mar 2024 · Remote</div>
+          <div class="receipt-title">Content Marketing Executive</div>
+          <div class="receipt-org">Snouters — SEO-led organic growth</div>
+          <span class="stamp verified">✓ verified</span>
+        </div>
+        <div class="receipt-body">
+          <div class="line-item"><span class="desc">Organic traffic growth via SEO content</span><span class="amt">+30%</span></div>
+          <div class="line-item"><span class="desc">Content engagement via data-backed distribution</span><span class="amt">+20%</span></div>
+        </div>
+        <div class="receipt-total"><span class="tl">Result</span><span class="tv">+30% traffic</span></div>
       </div>
     </div>
   </section>
 
   <section class="toolkit">
-    <div class="section-num">/ 03</div>
-    <div class="section-title">Toolkit</div>
+    <div class="section-eyebrow">Skills</div>
+    <h2 class="section-heading">Toolkit</h2>
     <div class="chips">
       <span class="chip">Google Ads</span><span class="chip">Meta Ads Manager</span><span class="chip">Performance Max</span>
-      <span class="chip">ROAS Optimisation</span><span class="chip">A/B Testing</span><span class="chip">App Install Campaigns</span>
-      <span class="chip">CPA / CPI Reduction</span><span class="chip">Funnel Strategy</span><span class="chip">Lead Generation</span>
-      <span class="chip">GA4</span><span class="chip">SEO</span><span class="chip">Google Business Profile</span>
-      <span class="chip">Influencer Marketing</span><span class="chip">WhatsApp / Email Funnels</span>
-      <span class="chip">AI-Driven Campaign Analysis</span>
+      <span class="chip">A/B Testing</span><span class="chip">App Install Campaigns</span><span class="chip">CPA / CPI Reduction</span>
+      <span class="chip">Funnel Strategy</span><span class="chip">Lead Generation</span><span class="chip">GA4</span>
+      <span class="chip">SEO</span><span class="chip">Google Business Profile</span><span class="chip">Influencer Marketing</span>
+      <span class="chip">WhatsApp / Email Funnels</span><span class="chip">AI-Driven Campaign Reporting</span>
     </div>
   </section>
 
   <section class="certs">
-    <div class="section-num">/ 04</div>
-    <div class="section-title">Certifications</div>
+    <div class="section-eyebrow">Credentials</div>
+    <h2 class="section-heading">Certifications</h2>
     <div class="cert-grid">
-      <div class="cert"><div class="cert-name">Google Ads Search Professional Certification</div><div class="cert-issuer">Google Digital Academy · Issued Jul 2026</div></div>
+      <div class="cert latest">
+        <span class="cert-badge">★ latest</span>
+        <div class="cert-name">Google Ads Search Professional Certification</div>
+        <div class="cert-issuer">Google Digital Academy · Issued Jul 2026</div>
+      </div>
       <div class="cert"><div class="cert-name">Google Analytics Certification</div><div class="cert-issuer">Google Digital Academy · Jul 2026 – Jul 2027</div></div>
       <div class="cert"><div class="cert-name">AI-Powered Shopping Ads</div><div class="cert-issuer">Google Digital Academy · Mar 2026 – Mar 2027</div></div>
       <div class="cert"><div class="cert-name">Google Ads Measurement</div><div class="cert-issuer">Google Digital Academy · Mar 2026 – Mar 2027</div></div>
@@ -310,13 +267,13 @@
   </section>
 
   <footer>
-    <div class="section-title">Let's put your ad budget to work.</div>
-    <p>Google Ads · Meta Ads · Lead Gen · ROAS &amp; CAC Optimisation — freelance projects &amp; full-time roles.</p>
+    <h2 class="section-heading">Let's put your ad budget to work.</h2>
+    <p>Google Ads · Meta Ads · Lead Gen · CPA/CPI Optimisation — freelance projects &amp; full-time roles.</p>
     <div class="footer-links">
-      <a class="btn" href="mailto:dhruvvv312@gmail.com">Email me</a>
-      <a class="btn outline" href="https://linkedin.com/in/dhruv312">Connect on LinkedIn</a>
+      <a class="btn primary" href="mailto:dhruvvv312@gmail.com">Email me</a>
+      <a class="btn secondary" href="https://linkedin.com/in/dhruv312">Connect on LinkedIn</a>
     </div>
-    <div class="foot-bottom">DHRUV · PERFORMANCE MARKETING · BENGALURU, INDIA</div>
+    <div class="footer-bottom">Dhruv · Performance Marketing · Bengaluru, India</div>
   </footer>
 </div>
 
